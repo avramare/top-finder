@@ -25,6 +25,7 @@
 	let footprint = null;
 	let clickMarker = null;
 	let toastTimer = null;
+	let loadSeq = 0;
 
 	function showToast(message) {
 		el.toast.textContent = message;
@@ -80,12 +81,14 @@
 	});
 
 	async function loadMaps(lat, lon) {
+		const seq = ++loadSeq;
 		setLoading(true);
 		el.hint.hidden = true;
 		if (clickMarker) map.removeLayer(clickMarker);
 		clickMarker = L.marker([lat, lon]).addTo(map);
 		try {
 			const data = await fetchJson('/api/maps?lat=' + lat + '&lon=' + lon);
+			if (seq !== loadSeq) return; // stale response, discard
 			allItems = data.items;
 			const years = allItems.map((i) => i.year).filter((y) => y !== null);
 			el.yearMin.value = years.length ? Math.min(...years) : '';
@@ -93,9 +96,11 @@
 			renderResults();
 			el.sidebar.hidden = false;
 		} catch (err) {
+			if (seq !== loadSeq) return; // stale response, discard
 			showToast('Map search failed: ' + err.message);
+			if (el.sidebar.hidden) el.hint.hidden = false;
 		} finally {
-			setLoading(false);
+			if (seq === loadSeq) setLoading(false);
 		}
 	}
 
