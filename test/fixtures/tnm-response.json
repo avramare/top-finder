@@ -1,0 +1,27 @@
+{
+	"total": 2,
+	"items": [
+		{
+			"sourceId": "5d4a4a94e4b01d82ce8dc0ce",
+			"title": "Denver West, CO (1965, 24000-Scale)",
+			"publicationDate": "1965-01-01",
+			"scale": 24000,
+			"placeName": "Colorado",
+			"previewGraphicURL": "https://prd-tnm.s3.amazonaws.com/thumb/denver-west.jpg",
+			"downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/CO/CO_Denver_West_1965.pdf",
+			"sizeInBytes": 21474836,
+			"boundingBox": { "minX": -105.25, "minY": 39.625, "maxX": -105.125, "maxY": 39.75 }
+		},
+		{
+			"sourceId": "5d4a4a94e4b01d82ce8dc0cf",
+			"title": "Denver, CO (1890)",
+			"publicationDate": null,
+			"scale": null,
+			"placeName": null,
+			"previewGraphicURL": null,
+			"downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/CO/CO_Denver_1890.pdf",
+			"sizeInBytes": null,
+			"boundingBox": null
+		}
+	]
+}
