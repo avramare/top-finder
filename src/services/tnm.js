@@ -52,7 +52,12 @@ async function searchMaps({ bbox, offset, max }) {
 	}
 	if (!res.ok) throw new UpstreamError(`TNM responded with ${res.status}`);
 
-	const body = await res.json();
+	let body;
+	try {
+		body = await res.json();
+	} catch (err) {
+		throw new UpstreamError(`TNM returned invalid JSON: ${err.message}`);
+	}
 	const items = Array.isArray(body.items) ? body.items.map(normalizeTnmItem) : [];
 	return { total: Number.isFinite(body.total) ? body.total : items.length, items };
 }

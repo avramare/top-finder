@@ -1,7 +1,7 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fixture = require('../fixtures/tnm-response.json');
-const { normalizeTnmItem } = require('../../src/services/tnm');
+const { normalizeTnmItem, searchMaps, UpstreamError } = require('../../src/services/tnm');
 
 test('normalizes a complete TNM item', () => {
 	const result = normalizeTnmItem(fixture.items[0]);
@@ -28,4 +28,23 @@ test('normalizes an item with missing fields to nulls', () => {
 	assert.equal(result.sizeBytes, null);
 	assert.equal(result.bbox, null);
 	assert.equal(result.id, '5d4a4a94e4b01d82ce8dc0cf');
+});
+
+test('searchMaps throws UpstreamError when the response body is invalid JSON', async () => {
+	const originalFetch = globalThis.fetch;
+	globalThis.fetch = async () => ({
+		ok: true,
+		status: 200,
+		json: async () => {
+			throw new SyntaxError('Unexpected end of JSON input');
+		},
+	});
+	try {
+		await assert.rejects(
+			searchMaps({ bbox: [-105.25, 39.625, -105.125, 39.75], offset: 0, max: 10 }),
+			UpstreamError
+		);
+	} finally {
+		globalThis.fetch = originalFetch;
+	}
 });
