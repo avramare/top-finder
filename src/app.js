@@ -5,8 +5,9 @@ const path = require('node:path');
 const config = require('./config');
 const { createApiRouter } = require('./routes/api');
 const tnmService = require('./services/tnm');
+const geocodeService = require('./services/geocode');
 
-function createApp({ tnm = tnmService, geocode } = {}) {
+function createApp({ tnm = tnmService, geocode = geocodeService } = {}) {
 	const app = express();
 
 	app.use(

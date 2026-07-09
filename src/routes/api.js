@@ -58,6 +58,28 @@ function createApiRouter({ tnm, geocode }) {
 		}
 	});
 
+	router.get('/geocode', async (req, res) => {
+		const parsed = parseQuery(req.query.q);
+		if (!parsed.ok) return sendError(res, 400, parsed.error);
+		const q = parsed.value;
+
+		const cacheKey = `geocode:${q.toLowerCase()}`;
+		const cached = cache.get(cacheKey);
+		if (cached) return res.json({ success: true, data: cached, error: null });
+
+		try {
+			const data = await geocode.search(q);
+			cache.set(cacheKey, data, config.cacheTtl.geocodeMs);
+			res.json({ success: true, data, error: null });
+		} catch (err) {
+			if (err instanceof UpstreamError) {
+				console.error('[upstream]', req.originalUrl, err.message);
+				return sendError(res, 502, 'Geocoding service is unavailable');
+			}
+			throw err;
+		}
+	});
+
 	return router;
 }
 
