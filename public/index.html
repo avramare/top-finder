@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>TopoFinder — Historical USGS Topo Maps</title>
+	<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+	<link rel="stylesheet" href="/css/app.css" />
+</head>
+<body>
+	<div id="map"></div>
+
+	<div id="search-panel">
+		<input id="search-input" type="text" placeholder="Search a place… (e.g. Denver, CO)" maxlength="200" autocomplete="off" />
+		<ul id="search-results" hidden></ul>
+	</div>
+
+	<aside id="sidebar" hidden>
+		<header id="sidebar-header">
+			<h1>Maps here</h1>
+			<div id="year-filter">
+				<label>From <input id="year-min" type="number" min="1880" max="2010" /></label>
+				<label>To <input id="year-max" type="number" min="1880" max="2010" /></label>
+			</div>
+			<p id="result-count"></p>
+		</header>
+		<ul id="results"></ul>
+	</aside>
+
+	<div id="spinner" hidden></div>
+	<div id="toast" hidden></div>
+	<p id="hint">Click anywhere on the map to find historical topo maps</p>
+
+	<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+	<script src="/js/app.js"></script>
+</body>
+</html>
