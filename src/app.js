@@ -4,7 +4,7 @@ const rateLimit = require('express-rate-limit');
 const path = require('node:path');
 const config = require('./config');
 
-function createApp() {
+function createApp({ tnm, geocode } = {}) {
 	const app = express();
 
 	app.use(
