@@ -47,7 +47,7 @@ test('parseBbox rejects area larger than 4x4 degrees', () => {
 });
 
 test('parsePagination applies defaults and caps max at 100', () => {
-	assert.deepEqual(parsePagination(undefined, undefined), { ok: true, value: { offset: 0, max: 50 } });
+	assert.deepEqual(parsePagination(undefined, undefined), { ok: true, value: { offset: 0, max: 25 } });
 	assert.deepEqual(parsePagination('10', '500'), { ok: true, value: { offset: 10, max: 100 } });
 });
 

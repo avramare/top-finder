@@ -25,7 +25,7 @@ All responses: `{ success, data, error }`.
 ## Tests
 
     npm test
-    node --test --experimental-test-coverage test/
+    npm run coverage
 
 ## Data sources
 
