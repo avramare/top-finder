@@ -3,8 +3,10 @@ const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
 const path = require('node:path');
 const config = require('./config');
+const { createApiRouter } = require('./routes/api');
+const tnmService = require('./services/tnm');
 
-function createApp({ tnm, geocode } = {}) {
+function createApp({ tnm = tnmService, geocode } = {}) {
 	const app = express();
 
 	app.use(
@@ -32,9 +34,7 @@ function createApp({ tnm, geocode } = {}) {
 		})
 	);
 
-	app.get('/api/health', (req, res) => {
-		res.json({ success: true, data: { uptime: process.uptime() }, error: null });
-	});
+	app.use('/api', createApiRouter({ tnm, geocode }));
 
 	app.use(express.static(path.join(__dirname, '..', 'public')));
 
